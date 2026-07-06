@@ -1,0 +1,36 @@
+# Local agent/workspace metadata
+.agents/
+.codex/
+
+# Data and generated outputs
+data/
+playground/
+results/
+results_*/
+logs/
+*.json.tmp
+tmp_smoke/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

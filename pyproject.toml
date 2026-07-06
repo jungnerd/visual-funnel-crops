@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "visual-funnel-crops"
+version = "0.1.0"
+description = "Attention-guided multi-scale crop portfolio generation for multimodal large language model inference"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Woojun Jung"}
+]
+keywords = [
+    "multimodal",
+    "visual-question-answering",
+    "mllm",
+    "image-crops",
+    "attention",
+    "visual-funnel",
+    "contextual-blindness"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+qwen = [
+    "accelerate>=1.4.0",
+    "qwen-vl-utils>=0.0.8",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "transformers>=4.50.0",
+]
+eval = [
+    "datasets>=3.0.0",
+    "pandas>=2.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.6.0",
+]
+all = [
+    "visual-funnel-crops[qwen,eval,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/jungnerd/visual-funnel-crops"
+Repository = "https://github.com/jungnerd/visual-funnel-crops"
+Paper = "https://arxiv.org/abs/2512.10362"
+
+[project.scripts]
+visual-funnel-crops = "visual_funnel_crops.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/visual_funnel_crops"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
